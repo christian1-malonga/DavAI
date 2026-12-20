@@ -1,0 +1,114 @@
+{
+  "medicines": [
+    {
+      "name": "Paracetamol", "slug": "paracetamol", "aliases": "acetaminophen, Panadol, Tylenol, Doliprane, Efferalgan",
+      "drug_class": "Analgesic and antipyretic", "prescription": false,
+      "uses": "Mild to moderate pain (headache, toothache, muscle aches, period pain) and fever.",
+      "adult_dose": "500 mg to 1 g every 4 to 6 hours if needed. No more than 4 g in 24 hours (lower — often 2–3 g — for people with liver problems, low body weight or regular alcohol use).",
+      "side_effects": "Rare at normal doses. Allergic skin reactions are possible.",
+      "warnings": "Overdose can cause serious liver damage, sometimes without early symptoms — seek urgent care even if you feel fine. Many cold and flu products also contain paracetamol: count the total. Avoid regular alcohol use while taking it."
+    },
+    {
+      "name": "Ibuprofen", "slug": "ibuprofen", "aliases": "Advil, Nurofen, Brufen, Motrin",
+      "drug_class": "Non-steroidal anti-inflammatory drug (NSAID)", "prescription": false,
+      "uses": "Pain, fever and inflammation (sprains, back pain, dental pain, period pain).",
+      "adult_dose": "200 to 400 mg every 4 to 6 hours with food or milk. Without medical advice, no more than 1,200 mg in 24 hours.",
+      "side_effects": "Stomach upset, heartburn, nausea. Less often: stomach ulcers or bleeding, raised blood pressure, kidney problems.",
+      "warnings": "Ask a doctor first if you have had a stomach ulcer, kidney, heart or liver disease, high blood pressure or asthma made worse by NSAIDs. Avoid in the last 3 months of pregnancy. Use the lowest dose for the shortest time."
+    },
+    {
+      "name": "Aspirin", "slug": "aspirin", "aliases": "acetylsalicylic acid, ASA, Aspegic, Bayer",
+      "drug_class": "NSAID / antiplatelet", "prescription": false,
+      "uses": "Pain and fever (higher doses). Low doses are prescribed to prevent blood clots in people with heart or vascular disease.",
+      "adult_dose": "For pain: 300 to 650 mg every 4 to 6 hours with food, no more than 4 g in 24 hours. Low-dose (75–100 mg daily) only on medical advice.",
+      "side_effects": "Stomach irritation, indigestion, easy bruising, bleeding.",
+      "warnings": "Do not give to children or teenagers under 16 (risk of Reye's syndrome). Avoid with stomach ulcers, bleeding disorders, or before surgery unless your doctor agrees. Do not stop prescribed low-dose aspirin without advice."
+    },
+    {
+      "name": "Naproxen", "slug": "naproxen", "aliases": "Aleve, Naprosyn, Apranax",
+      "drug_class": "Non-steroidal anti-inflammatory drug (NSAID)", "prescription": false,
+      "uses": "Longer-lasting relief of pain and inflammation: period pain, muscle and joint pain.",
+      "adult_dose": "Over-the-counter: 220 mg every 8 to 12 hours with food, no more than 660 mg in 24 hours unless a doctor prescribes otherwise.",
+      "side_effects": "Stomach upset, heartburn, headache, dizziness. Less often: ulcers, bleeding, kidney problems.",
+      "warnings": "Same precautions as other NSAIDs: stomach ulcers, kidney, heart or liver disease, high blood pressure, late pregnancy."
+    },
+    {
+      "name": "Cetirizine", "slug": "cetirizine", "aliases": "Zyrtec, Reactine, Zyrtek",
+      "drug_class": "Antihistamine (second generation)", "prescription": false,
+      "uses": "Hay fever, allergic rhinitis, itchy skin and hives.",
+      "adult_dose": "10 mg once a day.",
+      "side_effects": "Drowsiness in some people, tiredness, dry mouth, headache.",
+      "warnings": "Can make some people sleepy: check how it affects you before driving. Alcohol can increase drowsiness. Lower dose needed with kidney disease."
+    },
+    {
+      "name": "Loratadine", "slug": "loratadine", "aliases": "Claritin, Clarityn",
+      "drug_class": "Antihistamine (second generation)", "prescription": false,
+      "uses": "Hay fever, allergic rhinitis and hives.",
+      "adult_dose": "10 mg once a day.",
+      "side_effects": "Usually well tolerated: headache, tiredness, dry mouth.",
+      "warnings": "Less sedating than older antihistamines, but drowsiness is still possible. Ask a doctor if you have liver disease."
+    },
+    {
+      "name": "Diphenhydramine", "slug": "diphenhydramine", "aliases": "Benadryl, Nytol, Sominex",
+      "drug_class": "Antihistamine (first generation, sedating)", "prescription": false,
+      "uses": "Allergy symptoms, and short-term relief of occasional sleeplessness.",
+      "adult_dose": "For allergy: 25 to 50 mg every 4 to 6 hours, no more than 300 mg in 24 hours. For sleep: 50 mg at bedtime, for a few nights only.",
+      "side_effects": "Marked drowsiness, dizziness, dry mouth, blurred vision, constipation, difficulty urinating.",
+      "warnings": "Do not drive or operate machinery. Avoid alcohol and other sedatives. Older adults are more prone to confusion and falls. Ask a doctor with glaucoma or an enlarged prostate."
+    },
+    {
+      "name": "Omeprazole", "slug": "omeprazole", "aliases": "Prilosec, Losec, Mopral",
+      "drug_class": "Proton pump inhibitor (reduces stomach acid)", "prescription": false,
+      "uses": "Frequent heartburn and acid reflux; stomach ulcers (on prescription).",
+      "adult_dose": "Over-the-counter: 20 mg once a day before breakfast for 14 days. Longer use only on medical advice.",
+      "side_effects": "Headache, nausea, diarrhoea, stomach pain, wind.",
+      "warnings": "See a doctor if you have difficulty swallowing, unexplained weight loss, vomiting blood or black stools, or if symptoms return quickly. Long-term use needs medical follow-up."
+    },
+    {
+      "name": "Loperamide", "slug": "loperamide", "aliases": "Imodium",
+      "drug_class": "Antidiarrhoeal", "prescription": false,
+      "uses": "Short-term relief of acute diarrhoea.",
+      "adult_dose": "4 mg after the first loose stool, then 2 mg after each further loose stool. No more than 8 mg in 24 hours without medical advice; stop after 48 hours if not better.",
+      "side_effects": "Constipation, stomach cramps, bloating, nausea.",
+      "warnings": "Do not use if you have a fever or blood in your stools — see a doctor. Drink plenty of fluids. Never exceed the dose: high doses can cause serious heart rhythm problems."
+    },
+    {
+      "name": "Amoxicillin", "slug": "amoxicillin", "aliases": "Amoxil, Clamoxyl",
+      "drug_class": "Antibiotic (penicillin family)", "prescription": true,
+      "uses": "Bacterial infections such as ear, throat, chest and urinary infections. It does not work on colds or flu, which are viral.",
+      "adult_dose": "Prescription only — the dose and length of treatment depend on the infection. Take it exactly as prescribed and finish the course.",
+      "side_effects": "Diarrhoea, nausea, skin rash. A rash with swelling or breathing difficulty is an emergency.",
+      "warnings": "Do not take if you are allergic to penicillin. Tell your doctor about any previous allergic reaction to an antibiotic."
+    },
+    {
+      "name": "Metformin", "slug": "metformin", "aliases": "Glucophage",
+      "drug_class": "Antidiabetic (biguanide)", "prescription": true,
+      "uses": "Type 2 diabetes, to lower blood sugar.",
+      "adult_dose": "Prescription only — usually started low and increased gradually, taken with meals.",
+      "side_effects": "Nausea, diarrhoea, stomach ache and a metallic taste, mostly at the start. Long-term: low vitamin B12.",
+      "warnings": "Limit alcohol. It may need to be paused before scans with contrast dye, surgery, or during severe dehydration. A rare but serious side effect is lactic acidosis: seek help for severe weakness, muscle pain or breathing difficulty."
+    },
+    {
+      "name": "Salbutamol", "slug": "salbutamol", "aliases": "albuterol, Ventolin, ProAir",
+      "drug_class": "Short-acting bronchodilator (reliever inhaler)", "prescription": true,
+      "uses": "Quick relief of asthma or COPD symptoms: wheezing, chest tightness, breathlessness.",
+      "adult_dose": "Usually 1 to 2 puffs (100–200 micrograms) when needed, as prescribed.",
+      "side_effects": "Shaky hands, fast heartbeat, headache, muscle cramps.",
+      "warnings": "If you need it more than usual, or it does not help, your asthma is not controlled — see a doctor. If it gives no relief during an attack, call emergency services."
+    }
+  ],
+  "interactions": [
+    ["ibuprofen", "aspirin", "caution", "Taking ibuprofen regularly can reduce the heart-protective effect of low-dose aspirin, and the two together raise the risk of stomach bleeding. If you take daily aspirin for your heart, ask your pharmacist how to space them or which painkiller to use instead."],
+    ["ibuprofen", "naproxen", "avoid", "Both are NSAIDs. Taking two NSAIDs together adds side effects (stomach bleeding, kidney strain) without better pain relief."],
+    ["naproxen", "aspirin", "avoid", "Both are NSAIDs. Combining them raises the risk of stomach bleeding and may reduce the protective effect of low-dose aspirin."],
+    ["paracetamol", "ibuprofen", "ok", "For most adults these can be taken together or alternated at their normal doses, because they work differently. Keep within each medicine's daily maximum."],
+    ["paracetamol", "naproxen", "ok", "Usually compatible at normal doses, because they work differently. Keep within each medicine's daily maximum."],
+    ["paracetamol", "aspirin", "ok", "Usually compatible for adults at normal doses. Watch for combination products that already contain one of them."],
+    ["cetirizine", "diphenhydramine", "avoid", "Two antihistamines together add drowsiness and side effects without extra benefit."],
+    ["loratadine", "diphenhydramine", "avoid", "Two antihistamines together add drowsiness and side effects without extra benefit."],
+    ["cetirizine", "loratadine", "avoid", "Both are antihistamines for the same purpose. Taking both does not help more and increases side effects."],
+    ["metformin", "ibuprofen", "caution", "NSAIDs can affect the kidneys, which clear metformin. Occasional use is usually fine; regular use needs advice from your doctor, especially if you are dehydrated."],
+    ["omeprazole", "ibuprofen", "ok", "Omeprazole is sometimes prescribed alongside NSAIDs to protect the stomach."],
+    ["loperamide", "amoxicillin", "caution", "Diarrhoea is a common side effect of antibiotics. Mild cases settle, but severe or bloody diarrhoea during or after antibiotics needs a doctor — do not just treat it with loperamide."]
+  ]
+}

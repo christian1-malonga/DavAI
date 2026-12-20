@@ -1,0 +1,44 @@
+{% load static %}<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>DavAI · Medicine information assistant</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💊</text></svg>">
+  <link rel="stylesheet" href="{% static 'style.css' %}">
+</head>
+<body>
+  <aside class="sidebar">
+    <div class="brand"><span class="logo">💊</span><div><b>DavAI</b><small>Medicine information assistant</small></div></div>
+    <input id="filter" type="search" placeholder="Filter medicines…" aria-label="Filter medicines">
+    <ul id="medicines">
+      {% for m in medicines %}
+      <li><button data-name="{{ m.name }}" data-search="{{ m.name|lower }} {{ m.aliases|lower }} {{ m.uses|lower }}">
+        <span>{{ m.name }}</span>{% if m.prescription %}<em title="Prescription only">Rx</em>{% endif %}
+        <small>{{ m.drug_class }}</small></button></li>
+      {% endfor %}
+    </ul>
+    <p class="note">General information from standard leaflets. It never replaces a pharmacist or doctor.</p>
+  </aside>
+
+  <main class="chat">
+    <header><h1>Ask about a medicine</h1><p>Doses, side effects, warnings, and whether two medicines can be taken together.</p></header>
+    <section id="log" aria-live="polite">
+      <div class="msg bot"><p>Hi, I'm <b>DavAI</b> 👋 Ask me things like:</p>
+        <div class="chips">
+          <button>What is the dose of ibuprofen?</button>
+          <button>Can I take Advil with aspirin?</button>
+          <button>What can I take for hay fever?</button>
+          <button>Is paracetamol safe with alcohol?</button>
+        </div>
+      </div>
+    </section>
+    <form id="ask" autocomplete="off">
+      {% csrf_token %}
+      <input id="message" maxlength="500" placeholder="Type a question…" aria-label="Your question" required>
+      <button aria-label="Send">➤</button>
+    </form>
+  </main>
+  <script src="{% static 'app.js' %}"></script>
+</body>
+</html>
