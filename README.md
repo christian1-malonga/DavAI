@@ -1,75 +1,181 @@
 <div align="center">
 
-# 💊 DavAI
+# DavAI
 
-**A medicine information chatbot: ask about doses, side effects, warnings, or whether two medicines can be taken together — in plain language.**
+**Conversational medicine information assistant with grounded answers, drug-interaction checking and emergency triage.**
 
-![Python](https://img.shields.io/badge/Python-3.10%2B-3776AB?logo=python&logoColor=white)
-![Django](https://img.shields.io/badge/Django-5-092E20?logo=django&logoColor=white)
-![DRF](https://img.shields.io/badge/API-Django%20REST-red)
-![Tests](https://img.shields.io/badge/tests-11%20passing-brightgreen)
-![License](https://img.shields.io/badge/license-MIT-blue)
+Typo-tolerant understanding · Curated knowledge base · Context-aware follow-ups · Safety-first design
 
-<img src="docs/screenshot.jpg" alt="DavAI answering an interaction question and detecting an emergency" width="820">
+[![Python](https://img.shields.io/badge/Python-3.10%2B-3776AB?style=flat-square&logo=python&logoColor=white)](https://www.python.org/)
+[![Django](https://img.shields.io/badge/Django-5-092E20?style=flat-square&logo=django&logoColor=white)](https://www.djangoproject.com/)
+[![Django REST Framework](https://img.shields.io/badge/Django%20REST-API-A30000?style=flat-square)](https://www.django-rest-framework.org/)
+[![NLP](https://img.shields.io/badge/NLP-rule--based%20%2B%20fuzzy-6E7781?style=flat-square)](#natural-language-understanding)
+[![Tests](https://img.shields.io/badge/tests-11%20passing-2EA44F?style=flat-square)](#testing)
+[![License](https://img.shields.io/badge/license-MIT-0A66C2?style=flat-square)](LICENSE)
+
+[Overview](#overview) · [Capabilities](#capabilities) · [Architecture](#architecture) · [NLU](#natural-language-understanding) · [Quick start](#quick-start) · [API](#api-reference) · [Testing](#testing)
+
+<img src="docs/screenshot.jpg" alt="DavAI answering a drug-interaction question and raising an emergency alert" width="800">
 
 </div>
 
 ---
 
-## What it does
+## Overview
 
-| Ask… | DavAI answers with |
+People regularly ask search engines whether two medicines can be combined or how much of a painkiller is safe, and
+receive inconsistent or unsourced answers. DavAI answers these questions in plain language from a **curated, auditable
+knowledge base**, and is engineered around one principle: **a health assistant must never invent an answer**.
+
+Every response is generated from structured data. When information is missing, DavAI says so explicitly instead of
+implying safety, and any message that suggests an emergency is answered with emergency guidance before anything else.
+
+> [!IMPORTANT]
+> DavAI provides general information drawn from standard patient leaflets. It is a portfolio project, not a medical
+> device, and does not replace advice from a pharmacist or doctor.
+
+## Capabilities
+
+| User asks | DavAI responds with |
 |---|---|
-| *What is the dose of ibuprofen?* | the usual adult dose and daily maximum |
-| *Can I take Advil with aspirin?* | the interaction level (⛔ avoid · ⚠️ caution · ✅ usually compatible) and why |
-| *And the side effects?* | follows up on the medicine you were talking about |
-| *What can I take for hay fever?* | over-the-counter options whose uses match |
-| *My brother took too many pills* | an **emergency alert** with emergency numbers, before anything else |
+| "What is the dose of ibuprofen?" | Usual adult dose and maximum daily dose |
+| "Can I take Advil with aspirin?" | Interaction severity (avoid, caution, compatible) and the reason |
+| "And the side effects?" | A follow-up on the medicine discussed in the previous turn |
+| "What can I take for hay fever?" | Matching over-the-counter options, never prescription-only medicines |
+| "My brother took too many pills" | An immediate emergency alert with emergency numbers |
 
-- **Understands real questions** — brand names (*Tylenol, Nurofen, Zyrtec…*), typos (*ibuprofene, paracetamole*), follow-ups.
-- **Never invents** — every answer comes from a curated database (12 common medicines, 12 interactions), with a clear
-  notice when a combination is simply *not recorded* rather than calling it safe.
-- **Prescription medicines** are flagged *Rx*, and the bot never suggests them for a symptom.
-- **Admin** — medicines and interactions are editable in the Django admin; the data ships as a migration from
-  [`chatbot/data/medicines.json`](chatbot/data/medicines.json).
+**Design guarantees**
 
-> ⚕️ DavAI gives general information from standard patient leaflets. It is a portfolio project, not a medical device,
-> and does not replace a pharmacist or doctor.
+- **Grounded answers.** Responses come exclusively from the knowledge base (12 common medicines and 12 documented interactions).
+- **No false reassurance.** A combination that is not recorded is reported as *unknown*, never as safe.
+- **Prescription awareness.** Prescription-only medicines are labelled and are never suggested for a symptom.
+- **Editable knowledge.** Medicines and interactions are managed in the Django admin and shipped as a data migration from [`chatbot/data/medicines.json`](chatbot/data/medicines.json).
 
-## How it works
+## Architecture
 
+```mermaid
+flowchart TB
+    U[User message] --> N[Normalisation<br/>lowercase, accent stripping]
+    N --> E{Emergency pattern?}
+    E -- yes --> A1[Emergency alert<br/>returned first]
+    E -- no --> M[Entity recognition<br/>names, brands, fuzzy matching]
+    M --> I[Intent classification<br/>interaction, dose, side effects,<br/>warnings, uses, overview]
+    I --> C{Medicine found?}
+    C -- no --> F[Conversation context<br/>or symptom search]
+    C -- yes --> K[(Knowledge base<br/>Medicine, Interaction)]
+    F --> K
+    K --> R[Grounded response<br/>and suggested follow-ups]
 ```
-question ──► normalise (lowercase, strip accents)
-         ──► emergency patterns?  ──yes──► emergency alert
-         ──► find medicines: exact names & brands + fuzzy match (difflib) for typos
-         ──► intent: interaction · dose · side effects · warnings · uses · overview
-         ──► no medicine? → previous medicine (follow-up) or symptom search
-         ──► answer from the database + suggested next questions
-```
 
-The logic lives in [`chatbot/engine.py`](chatbot/engine.py) and is fully covered by tests.
+| Layer | Implementation |
+|---|---|
+| Interface | Server-rendered chat page with a lightweight JavaScript client |
+| API | Django REST Framework endpoints for chat and medicine search |
+| Dialogue engine | [`chatbot/engine.py`](chatbot/engine.py): normalisation, entity recognition, intent detection, context handling |
+| Knowledge base | Django models `Medicine` and `Interaction`, seeded by a data migration |
+| Administration | Django admin for pharmacists or maintainers to edit content without code changes |
 
-## Run it
+## Natural language understanding
+
+DavAI uses a transparent, deterministic NLU pipeline rather than a generative model, so every answer can be traced
+back to a database record.
+
+| Stage | Technique |
+|---|---|
+| Normalisation | Lowercasing and Unicode accent stripping |
+| Emergency detection | Curated patterns for overdose, poisoning, anaphylaxis, breathing difficulty, chest pain, seizures and self-harm |
+| Entity recognition | Exact matching on generic and brand names (Tylenol, Nurofen, Zyrtec...), then fuzzy matching with a 0.8 similarity cut-off to absorb typos such as "ibuprofene" or "paracetamole" |
+| Intent classification | Ordered pattern rules for interaction, dose, side effects, warnings and uses, with an overview as fallback |
+| Dialogue state | The last medicine discussed is carried as context, enabling follow-up questions |
+| Symptom search | When no medicine is named, indications are searched for over-the-counter matches |
+
+## Quick start
 
 ```bash
 git clone https://github.com/christian1-malonga/DavAI.git
 cd DavAI
 python -m venv .venv
-.venv\Scripts\activate          # macOS / Linux: source .venv/bin/activate
+source .venv/bin/activate          # Windows: .venv\Scripts\activate
 pip install -r requirements.txt
-python manage.py migrate        # creates the database and loads the medicines
-python manage.py runserver      # → http://127.0.0.1:8000
+python manage.py migrate           # creates the database and loads the knowledge base
+python manage.py runserver         # http://127.0.0.1:8000
+```
+
+To edit medicines and interactions, create an administrator with `python manage.py createsuperuser` and open `/admin/`.
+
+## API reference
+
+| Method | Endpoint | Description |
+|---|---|---|
+| `POST` | `/api/chat/` | Send a message and optional context; returns the reply, detected intent, medicine, suggestions and alert flag |
+| `GET` | `/api/medicines/?q=` | Search medicines by name, brand or indication |
+| `GET` | `/api/medicines/<slug>/` | Full medicine record |
+
+**Example**
+
+```http
+POST /api/chat/
+Content-Type: application/json
+
+{ "message": "Can I take Advil with aspirin?", "context": null }
+```
+
+```json
+{
+  "reply": "Ibuprofen + Aspirin: Use with caution. Taking ibuprofen regularly can reduce the heart-protective effect of low-dose aspirin, and the two together raise the risk of stomach bleeding. ...",
+  "intent": "interaction",
+  "medicine": "ibuprofen",
+  "suggestions": ["Warnings of Ibuprofen", "Warnings of Aspirin"],
+  "alert": false
+}
+```
+
+## Testing
+
+```bash
 python manage.py test
 ```
 
-## API
+| Area | Verified behaviour |
+|---|---|
+| Knowledge base | The data migration loads every medicine and interaction |
+| Entity recognition | Brand names and misspellings resolve to the right medicine |
+| Dose questions | Dose and daily maximum are returned |
+| Interactions | Results are identical in either order; unknown pairs are never called safe |
+| Dialogue | Follow-up questions reuse the previous medicine |
+| Safety | Emergency messages take precedence over every other intent |
+| Symptom search | Over-the-counter options are proposed for a symptom |
+| API and UI | Chat endpoint, medicine search and detail, page rendering |
 
-| Method | Endpoint | |
-|---|---|---|
-| `POST` | `/api/chat/` | `{"message": "...", "context": "<slug of the last medicine>"}` → `{reply, intent, medicine, suggestions, alert}` |
-| `GET` | `/api/medicines/?q=` | search by name, brand or use |
-| `GET` | `/api/medicines/<slug>/` | full medicine sheet |
+## Project structure
+
+```
+DavAI/
+├── chatbot/
+│   ├── engine.py          Dialogue engine and NLU
+│   ├── models.py          Medicine and Interaction models
+│   ├── views.py           Chat page and REST endpoints
+│   ├── serializers.py     API serialisation
+│   ├── admin.py           Knowledge-base administration
+│   ├── data/              Curated medicine dataset (JSON)
+│   ├── migrations/        Schema and data migrations
+│   └── tests.py           Test suite
+├── davai/                 Project settings and routing
+├── templates/ and static/ Chat interface
+└── docs/                  Screenshots
+```
+
+## Roadmap
+
+- [ ] Extend the knowledge base from an open drug database (for example openFDA labels) with source citations per answer
+- [ ] Multilingual support, starting with French
+- [ ] Optional retrieval-augmented LLM phrasing, constrained to retrieved records
+- [ ] Pharmacist review workflow with content versioning
+
+## License
+
+Released under the [MIT License](LICENSE).
 
 ## Author
 
-**Christian Malonga** — [@christian1-malonga](https://github.com/christian1-malonga) · [MIT License](LICENSE)
+**Christian Malonga** — AI Engineer · [GitHub](https://github.com/christian1-malonga)
